@@ -147,6 +147,31 @@ export const stories = mysqlTable(
   ],
 );
 
+/** Work logged by a user against a story; durations are stored in whole minutes. */
+export const timeEntries = mysqlTable(
+  "time_entries",
+  {
+    id: id(),
+    storyId: varchar("story_id", { length: 36 })
+      .notNull()
+      .references(() => stories.id, { onDelete: "cascade" }),
+    userId: varchar("user_id", { length: 36 })
+      .references(() => users.id, { onDelete: "set null" }),
+    /** Author name snapshot retained if the account is deleted. */
+    userName: varchar("user_name", { length: 201 }).notNull(),
+    /** Date the work took place, in YYYY-MM-DD format. */
+    workDate: varchar("work_date", { length: 10 }).notNull(),
+    durationMinutes: int("duration_minutes").notNull(),
+    description: varchar("description", { length: 1000 }).notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+    updatedAt: timestamp("updated_at").notNull().defaultNow().onUpdateNow(),
+  },
+  (t) => [
+    index("ix_time_entries_story_date").on(t.storyId, t.workDate),
+    index("ix_time_entries_user_date").on(t.userId, t.workDate),
+  ],
+);
+
 /** Story checklist items. */
 export const storyTasks = mysqlTable("story_tasks", {
   id: id(),

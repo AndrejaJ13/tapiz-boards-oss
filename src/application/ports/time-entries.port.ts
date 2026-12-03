@@ -1,0 +1,29 @@
+import type { TimeEntryDto } from "@/domain/types/time-entry.types";
+import type { TimeEntryInput } from "@/domain/validation/time-entry.schema";
+
+/** Author identity is supplied by the server, never by the form. */
+export interface NewTimeEntry extends TimeEntryInput {
+  userId: string;
+  userName: string;
+}
+
+/** Editing an entry cannot change its author or move it to another story. */
+export type TimeEntryChanges = Pick<
+  TimeEntryInput,
+  "workDate" | "durationMinutes" | "description"
+>;
+
+export interface TimeEntriesRepo {
+  listByStory(projectId: string, storyId: string): Promise<TimeEntryDto[]>;
+  findById(projectId: string, entryId: string): Promise<TimeEntryDto | null>;
+  create(projectId: string, input: NewTimeEntry): Promise<void>;
+  /** Match project and author in the write; false means no editable entry exists. */
+  updateOwn(
+    projectId: string,
+    entryId: string,
+    userId: string,
+    changes: TimeEntryChanges,
+  ): Promise<boolean>;
+  /** Match project and author in the write; false means nothing was deleted. */
+  deleteOwn(projectId: string, entryId: string, userId: string): Promise<boolean>;
+}

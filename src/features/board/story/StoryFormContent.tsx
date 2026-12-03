@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { BoardColumnDto, ProjectMemberDto, SprintDto } from "@/domain/types";
 import type { SessionUser } from "@/lib/guards";
 import type { useStoryForm } from "./hooks/useStoryForm";
@@ -18,6 +19,7 @@ interface StoryFormContentProps {
   form: ReturnType<typeof useStoryForm>;
   taskList: ReturnType<typeof useTaskList>;
   commentList: ReturnType<typeof useCommentList>;
+  timeEntriesSection?: ReactNode;
 }
 
 export function StoryFormContent({
@@ -29,6 +31,7 @@ export function StoryFormContent({
   form,
   taskList,
   commentList,
+  timeEntriesSection,
 }: StoryFormContentProps) {
   return (
     <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
@@ -55,6 +58,7 @@ export function StoryFormContent({
         onPriorityChange={form.setPriority}
         onDueDateChange={form.setDueDate}
       />
+      {timeEntriesSection}
       <StoryTasksSection
         tasks={taskList.tasks}
         newTask={taskList.newTask}

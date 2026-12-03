@@ -145,6 +145,7 @@ export function BoardView({
         </SectionCard>
       ) : (
         <DndContext
+          id={`board-${project.id}`}
           sensors={sensors}
           collisionDetection={closestCorners}
           onDragStart={handleDragStart}

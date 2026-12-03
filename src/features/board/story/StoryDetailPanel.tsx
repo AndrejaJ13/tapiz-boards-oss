@@ -13,6 +13,7 @@ import { useStoryForm } from "./hooks/useStoryForm";
 import { useTaskList } from "./hooks/useTaskList";
 import { useCommentList } from "./hooks/useCommentList";
 import { StoryFormContent } from "./StoryFormContent";
+import { StoryTimeEntriesSection } from "./StoryTimeEntriesSection";
 
 interface StoryDetailPanelProps {
   projectId: string;
@@ -155,6 +156,14 @@ export function StoryDetailPanel({
               form={form}
               taskList={taskList}
               commentList={commentList}
+              timeEntriesSection={
+                <StoryTimeEntriesSection
+                  projectId={projectId}
+                  storyId={renderStory.id}
+                  currentUserId={currentUser.id}
+                  estimatedHours={renderStory.estimatedHours}
+                />
+              }
             />
 
             <div className="shrink-0 space-y-2 border-t border-border px-4 py-3 sm:px-5">
