@@ -1,6 +1,6 @@
-import { and, desc, eq, inArray, isNull } from "drizzle-orm";
+import { and, desc, eq, getTableColumns, gte, inArray, isNull, lte } from "drizzle-orm";
 import { DomainError } from "@/application/errors";
-import type { TimeEntriesRepo } from "@/application/ports/time-entries.port";
+import type { PersonalTimeEntriesRepo } from "@/application/ports/time-entries.port";
 import type { TimeEntryDto } from "@/domain/types/time-entry.types";
 import { db } from "@/infrastructure/db/client";
 import { projects, stories, timeEntries } from "@/infrastructure/db/schema";
@@ -35,7 +35,35 @@ async function lockActiveProject(tx: MySqlTx, projectId: string): Promise<boolea
   return project !== undefined;
 }
 
-export const timeEntriesRepo: TimeEntriesRepo = {
+export const timeEntriesRepo: PersonalTimeEntriesRepo = {
+  async listForUser(userId, filters) {
+    const rows = await db
+      .select({
+        ...getTableColumns(timeEntries),
+        projectId: projects.id,
+        projectName: projects.name,
+        storyTitle: stories.title,
+      })
+      .from(timeEntries)
+      .innerJoin(stories, eq(stories.id, timeEntries.storyId))
+      .innerJoin(projects, eq(projects.id, stories.projectId))
+      .where(and(
+        eq(timeEntries.userId, userId),
+        gte(timeEntries.workDate, filters.fromDate),
+        lte(timeEntries.workDate, filters.toDate),
+        isNull(projects.deletedAt),
+        filters.projectId === null ? undefined : eq(projects.id, filters.projectId),
+      ))
+      .orderBy(desc(timeEntries.workDate), desc(timeEntries.createdAt), desc(timeEntries.id));
+
+    return rows.map((row) => ({
+      ...toDto(row),
+      projectId: row.projectId,
+      projectName: row.projectName,
+      storyTitle: row.storyTitle,
+    }));
+  },
+
   async listByStory(projectId, storyId) {
     const rows = await db
       .select()

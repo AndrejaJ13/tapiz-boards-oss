@@ -1,5 +1,5 @@
-import type { TimeEntryDto } from "@/domain/types/time-entry.types";
-import type { TimeEntryInput } from "@/domain/validation/time-entry.schema";
+import type { MyTimeEntryDto, TimeEntryDto } from "@/domain/types/time-entry.types";
+import type { MyTimeEntriesFilter, TimeEntryInput } from "@/domain/validation/time-entry.schema";
 
 /** Author identity is supplied by the server, never by the form. */
 export interface NewTimeEntry extends TimeEntryInput {
@@ -26,4 +26,10 @@ export interface TimeEntriesRepo {
   ): Promise<boolean>;
   /** Match project and author in the write; false means nothing was deleted. */
   deleteOwn(projectId: string, entryId: string, userId: string): Promise<boolean>;
+}
+
+/** Personal reporting adds a user-scoped read to the existing work-entry operations. */
+export interface PersonalTimeEntriesRepo extends TimeEntriesRepo {
+  /** Only this author's entries in active projects, with inclusive work-date bounds. */
+  listForUser(userId: string, filters: MyTimeEntriesFilter): Promise<MyTimeEntryDto[]>;
 }

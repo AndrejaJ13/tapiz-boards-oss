@@ -2,9 +2,9 @@
 
 import { z } from "zod";
 import { timeEntriesService } from "@/application/time-entries.service";
-import type { TimeEntryDto } from "@/domain/types/time-entry.types";
+import type { MyTimeEntryDto, TimeEntryDto } from "@/domain/types/time-entry.types";
 import { fail, type ActionResult } from "@/lib/action-result";
-import { requireProjectMember } from "@/lib/guards";
+import { requireProjectMember, requireUser } from "@/lib/guards";
 import { revalidateBoard } from "@/lib/revalidate";
 import { runAction } from "./helpers";
 
@@ -17,6 +17,16 @@ const entryTargetSchema = z.object({
   projectId: projectIdSchema,
   entryId: z.string().uuid("Neispravan identifikator radnog unosa"),
 });
+
+/** The caller supplies filters only; the author always comes from the session. */
+export async function getMyTimeEntriesAction(
+  input: unknown,
+): Promise<ActionResult<MyTimeEntryDto[]>> {
+  return runAction(async () => {
+    const user = await requireUser();
+    return timeEntriesService.listForUser(user.id, input);
+  });
+}
 
 export async function getTimeEntriesAction(
   projectId: unknown,

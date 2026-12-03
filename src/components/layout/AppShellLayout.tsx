@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Grid, Layers, Palette, Shield, Trash, UserCheck, Zap } from "@tapizlabs/ui";
+import { Clock, Grid, Layers, Palette, Shield, Trash, UserCheck, Zap } from "@tapizlabs/ui";
 import { OSSBrandMark } from "@/components/layout/OSSBrandMark";
 import type { ReactNode } from "react";
 import { useMemo, useState } from "react";
@@ -62,6 +62,7 @@ function AppShell({ user, children }: AppShellLayoutProps) {
     const common = [
       makeItem(dict.nav.home, "/", pathname === "/", <Grid size={16} />),
       makeItem(dict.nav.myWork, "/my-work", pathname === "/my-work", <UserCheck size={16} />),
+      makeItem(dict.myTimeEntries.title, "/my-time-entries", pathname === "/my-time-entries", <Clock size={16} />),
       makeItem(dict.trash.title, "/trash", pathname === "/trash", <Trash size={16} />),
       ...(user.role === "admin"
         ? [makeItem(dict.admin.title, "/admin/users", pathname.startsWith("/admin"), <Shield size={16} />)]

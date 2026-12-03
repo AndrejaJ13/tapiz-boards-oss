@@ -20,3 +20,17 @@ export const timeEntrySchema = z.object({
 });
 
 export type TimeEntryInput = z.infer<typeof timeEntrySchema>;
+
+/** Inclusive work-date range; no project means all active projects. */
+export const myTimeEntriesFilterSchema = z
+  .object({
+    fromDate: z.iso.date("Unesite ispravan početni datum"),
+    toDate: z.iso.date("Unesite ispravan krajnji datum"),
+    projectId: z.string().uuid("Neispravan identifikator projekta").nullable().default(null),
+  })
+  .refine((filters) => filters.fromDate <= filters.toDate, {
+    message: "Početni datum ne može biti posle krajnjeg datuma",
+    path: ["toDate"],
+  });
+
+export type MyTimeEntriesFilter = z.infer<typeof myTimeEntriesFilterSchema>;

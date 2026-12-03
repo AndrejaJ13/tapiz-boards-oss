@@ -1,6 +1,6 @@
 import { fullName, type UserDto } from "@/domain/types/user.types";
-import type { TimeEntryDto } from "@/domain/types/time-entry.types";
-import { timeEntrySchema } from "@/domain/validation/time-entry.schema";
+import type { MyTimeEntryDto, TimeEntryDto } from "@/domain/types/time-entry.types";
+import { myTimeEntriesFilterSchema, timeEntrySchema } from "@/domain/validation/time-entry.schema";
 import { boardRepo } from "@/infrastructure/repositories/board.repo";
 import { projectsRepo } from "@/infrastructure/repositories/projects.repo";
 import { timeEntriesRepo } from "@/infrastructure/repositories/time-entries.repo";
@@ -26,6 +26,20 @@ async function checkAccess(projectId: string, userId: string): Promise<ActionRes
 
 /** Internal service: callers must obtain userId from the authenticated server session. */
 export const timeEntriesService = {
+  async listForUser(userId: string, input: unknown): Promise<ActionResult<MyTimeEntryDto[]>> {
+    const user = await usersRepo.findById(userId);
+    if (!user || !user.isActive) return fail("Korisnički nalog nije aktivan");
+
+    const parsed = myTimeEntriesFilterSchema.safeParse(input);
+    if (!parsed.success) return fail(parsed.error.issues[0].message);
+    if (parsed.data.projectId !== null) {
+      const project = await projectsRepo.findById(parsed.data.projectId);
+      if (!project) return fail("Projekat ne postoji ili je u korpi");
+    }
+
+    return ok(await timeEntriesRepo.listForUser(user.id, parsed.data));
+  },
+
   async listByStory(
     projectId: string,
     userId: string,

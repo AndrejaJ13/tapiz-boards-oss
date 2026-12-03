@@ -15,3 +15,10 @@ export interface TimeEntryDto {
   /** Last update timestamp serialized as an ISO 8601 string. */
   updatedAt: string;
 }
+
+/** A personal work-log entry with project and story context for display and links. */
+export interface MyTimeEntryDto extends TimeEntryDto {
+  projectId: string;
+  projectName: string;
+  storyTitle: string;
+}
