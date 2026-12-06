@@ -34,3 +34,18 @@ export const myTimeEntriesFilterSchema = z
   });
 
 export type MyTimeEntriesFilter = z.infer<typeof myTimeEntriesFilterSchema>;
+
+/** The project is supplied separately; null author/story filters include all entries. */
+export const projectTimeEntriesFilterSchema = z
+  .object({
+    fromDate: z.iso.date("Unesite ispravan početni datum"),
+    toDate: z.iso.date("Unesite ispravan krajnji datum"),
+    userId: z.string().uuid("Neispravan identifikator korisnika").nullable().default(null),
+    storyId: z.string().uuid("Neispravan identifikator zadatka").nullable().default(null),
+  })
+  .refine((filters) => filters.fromDate <= filters.toDate, {
+    message: "Početni datum ne može biti posle krajnjeg datuma",
+    path: ["toDate"],
+  });
+
+export type ProjectTimeEntriesFilter = z.infer<typeof projectTimeEntriesFilterSchema>;

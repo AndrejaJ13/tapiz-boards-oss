@@ -100,6 +100,12 @@ No LMS, telemetry, or third-party service keys are needed — this edition has n
 - **Project manager** - project managers can search for users, select multiple accounts, and add them to a project in one operation.
 
 
+## Work time tracking
+
+Log work on stories, compare total logged time with estimates, and review personal work across projects. Project owners can filter project work reports and export them to CSV or print/save them as PDF.
+
+This module requires the new `time_entries` table. See [setup, usage, tests and limitations](docs/TIME_TRACKING.md) before upgrading an existing database.
+
 ## Project data import and export
 
 ### Export

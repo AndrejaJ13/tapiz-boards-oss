@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import {
   DndContext,
@@ -92,9 +93,14 @@ export function BoardView({
         showProjectMeta={false}
         banner={<InfoBanner text={dict.board.infoBanner} />}
         actions={canManage ? (
-          <a href={"/reports/projects/" + project.id} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg border border-(--tapiz-border-strong) bg-(--tapiz-bg-surface) px-3 py-2 text-sm font-semibold text-(--tapiz-text-primary) hover:border-(--tapiz-accent)">
-            {REPORT_TEXT[locale].viewReport}
-          </a>
+          <div className="flex flex-wrap gap-2">
+            <a href={"/reports/projects/" + project.id} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-lg border border-(--tapiz-border-strong) bg-(--tapiz-bg-surface) px-3 py-2 text-sm font-semibold text-(--tapiz-text-primary) hover:border-(--tapiz-accent)">
+              {REPORT_TEXT[locale].viewReport}
+            </a>
+            <Link href={`/projects/${project.id}/time-report`} className="inline-flex items-center rounded-lg border border-(--tapiz-border-strong) bg-(--tapiz-bg-surface) px-3 py-2 text-sm font-semibold text-(--tapiz-text-primary) hover:border-(--tapiz-accent)">
+              {dict.projectTimeEntries.title}
+            </Link>
+          </div>
         ) : undefined}
       />
       <BoardSprintBar sprint={activeSprint} columns={columns} />

@@ -18,6 +18,19 @@ const entryTargetSchema = z.object({
   entryId: z.string().uuid("Neispravan identifikator radnog unosa"),
 });
 
+/** The requester comes from the session; project ownership is checked by the service. */
+export async function getProjectTimeEntriesAction(
+  projectId: unknown,
+  input: unknown,
+): Promise<ActionResult<MyTimeEntryDto[]>> {
+  return runAction(async () => {
+    const user = await requireUser();
+    const parsed = projectIdSchema.safeParse(projectId);
+    if (!parsed.success) return fail(parsed.error.issues[0].message);
+    return timeEntriesService.listForProject(parsed.data, user.id, input);
+  });
+}
+
 /** The caller supplies filters only; the author always comes from the session. */
 export async function getMyTimeEntriesAction(
   input: unknown,
