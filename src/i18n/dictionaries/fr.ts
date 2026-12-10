@@ -56,6 +56,7 @@ export const fr: Dict = {
     overdue: "En retard · {date}",
   },
   timeEntries: {
+    lastUpdated: "Dernière modification",
     title: "Suivi du temps de travail",
     empty: "Aucun temps de travail n’a encore été enregistré pour cette tâche.",
     loading: "Chargement du suivi du temps...",

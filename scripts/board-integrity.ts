@@ -242,8 +242,9 @@ async function main() {
       (await sprintsService.activeByProject(pid)) === null &&
       (await sprintsService.getSprint(wrongSprint.id)).ok);
     const restoredSprint = unwrap(await sprintsService.getSprint(wrongSprint.id));
+    const sprintStoriesAfter = (await sprintsService.getStoriesBySprints([wrongSprint.id]))[wrongSprint.id] ?? [];
     check("undo preserves sprint and stories", restoredSprint.status === "planned" &&
-      (await sprintsService.getStoriesBySprints([wrongSprint.id]))[wrongSprint.id]?.length === sprintStoriesBefore.length);
+      sprintStoriesAfter.length === sprintStoriesBefore.length);
     check("undo twice is rejected", !(await sprintsService.undoStart(pid, wrongSprint.id)).ok);
     check("completed sprint cannot be undone", !(await sprintsService.undoStart(pid, s1.id)).ok);
     check("intended sprint starts after undo", (await sprintsService.setStatus(pid, intendedSprint.id, "active")).ok);

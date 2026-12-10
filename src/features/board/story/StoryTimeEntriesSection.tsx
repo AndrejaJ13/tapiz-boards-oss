@@ -147,6 +147,11 @@ function TimeEntriesContent({ projectId, storyId, currentUserId, estimatedHours 
   const totalMinutes = entries?.reduce((sum, entry) => sum + entry.durationMinutes, 0) ?? 0;
   const difference = estimatedHours === null ? null : totalMinutes - estimatedHours * 60;
   const dateFormatter = new Intl.DateTimeFormat(INTL_LOCALES[locale], { dateStyle: "medium", timeZone: "UTC" });
+  const updatedAtFormatter = new Intl.DateTimeFormat(INTL_LOCALES[locale], {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Europe/Belgrade",
+  });
 
   return (
     <section aria-labelledby={`${fieldId}-title`} className="space-y-3 border-t border-(--tapiz-border-subtle) pt-4">
@@ -180,6 +185,11 @@ function TimeEntriesContent({ projectId, storyId, currentUserId, estimatedHours 
                   </div>
                   <time dateTime={entry.workDate} className="text-xs text-(--tapiz-text-muted)">{dateFormatter.format(new Date(`${entry.workDate}T00:00:00Z`))}</time>
                   <p className="whitespace-pre-wrap break-words text-sm">{entry.description}</p>
+                  {Date.parse(entry.updatedAt) > Date.parse(entry.createdAt) && (
+                    <p className="text-xs text-(--tapiz-text-muted)">
+                      {t.lastUpdated}: <time dateTime={entry.updatedAt}>{updatedAtFormatter.format(new Date(entry.updatedAt))}</time>
+                    </p>
+                  )}
                   {entry.userId === currentUserId && (
                     <div className="flex gap-2">
                       <Button type="button" size="sm" variant="ghost" disabled={pending} onClick={() => beginEdit(entry)}>{dict.common.edit}</Button>

@@ -56,6 +56,7 @@ export const en: Dict = {
     overdue: "Overdue · {date}",
   },
   timeEntries: {
+    lastUpdated: "Last updated",
     title: "Work log",
     empty: "No work has been logged for this task yet.",
     loading: "Loading work log...",

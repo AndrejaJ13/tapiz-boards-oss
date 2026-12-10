@@ -65,6 +65,7 @@ export const sr = {
     retry: "Pokušaj ponovo",
     addEntry: "Dodaj radni unos",
     editEntry: "Izmeni radni unos",
+    lastUpdated: "Poslednja izmena",
     workDate: "Datum rada",
     hours: "Sati",
     minutes: "Minuti",

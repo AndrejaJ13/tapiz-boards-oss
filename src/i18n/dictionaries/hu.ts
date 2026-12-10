@@ -56,6 +56,7 @@ export const hu: Dict = {
     overdue: "Késik · {date}",
   },
   timeEntries: {
+    lastUpdated: "Utolsó módosítás",
     title: "Munkaidő-nyilvántartás",
     empty: "Ehhez a feladathoz még nem rögzítettek munkaidőt.",
     loading: "Munkaidő-bejegyzések betöltése...",
